@@ -1,19 +1,24 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
 import '../models/fixture.dart';
 
 class FixtureService {
+  Future<List<Fixture>> getFixtures() async {
+    final response = await http.get(
+      Uri.parse(
+        'http://127.0.0.1:8000/fixtures',
+      ),
+    );
 
-  List<Fixture> getFixtures() {
-    return [
-      Fixture(
-        id: 1,
-        homeTeam: 'Arsenal',
-        awayTeam: 'Liverpool',
-      ),
-      Fixture(
-        id: 2,
-        homeTeam: 'Chelsea',
-        awayTeam: 'Spurs',
-      ),
-    ];
+    final json =
+        jsonDecode(response.body) as List;
+
+    return json
+        .map(
+          (x) => Fixture.fromJson(x),
+        )
+        .toList();
   }
 }

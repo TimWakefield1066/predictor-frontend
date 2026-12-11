@@ -1,20 +1,35 @@
-class PredictionService {
-  static final List<String> predictions = [];
+import 'dart:convert';
 
+import 'package:http/http.dart' as http;
+
+class PredictionService {
   Future<void> savePrediction(
     int fixtureId,
     int homeGoals,
     int awayGoals,
   ) async {
+    await http.post(
+      Uri.parse(
+        'http://127.0.0.1:8000/predictions',
+      ),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'fixtureId': fixtureId,
+        'homeGoals': homeGoals,
+        'awayGoals': awayGoals,
+      }),
+    );
+  }
 
-    final prediction =
-        'Fixture $fixtureId : $homeGoals-$awayGoals';
+  Future<List<dynamic>> getPredictions() async {
+    final response = await http.get(
+      Uri.parse(
+        'http://127.0.0.1:8000/predictions',
+      ),
+    );
 
-    predictions.add(prediction);
-
-    print(prediction);
-
-    print('All Predictions:');
-    print(predictions);
+    return jsonDecode(response.body);
   }
 }

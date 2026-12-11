@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+
 import 'models/fixture.dart';
+import 'services/fixture_service.dart';
+
 import 'prediction_page.dart';
 import 'my_predictions_page.dart';
+
 
 void main() {
   runApp(const PredictorApp());
@@ -27,23 +31,7 @@ class FixturesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fixtures = [
-      Fixture(
-        id: 1,
-        homeTeam: 'Arsenal',
-        awayTeam: 'Liverpool',
-      ),
-      Fixture(
-        id: 2,
-        homeTeam: 'Chelsea',
-        awayTeam: 'Tottenham',
-      ),
-      Fixture(
-        id: 3,
-        homeTeam: 'Manchester City',
-        awayTeam: 'Newcastle',
-      ),
-    ];
+    final fixtureService = FixtureService();
 
     return Scaffold(
       appBar: AppBar(
@@ -63,35 +51,55 @@ class FixturesPage extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView.builder(
-        itemCount: fixtures.length,
-        itemBuilder: (context, index) {
-          final fixture = fixtures[index];
+      body: FutureBuilder<List<Fixture>>(
+        future: fixtureService.getFixtures(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState ==
+              ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
 
-          return Card(
-            margin: const EdgeInsets.all(8),
-            child: ListTile(
-              title: Text(
-                '${fixture.homeTeam} vs ${fixture.awayTeam}',
+          if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                'Error: ${snapshot.error}',
               ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                print(
-                  'Fixture clicked: ${fixture.id}',
-                );
+            );
+          }
 
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => PredictionPage(
-                      fixtureId: fixture.id,
-                      homeTeam: fixture.homeTeam,
-                      awayTeam: fixture.awayTeam,
-                    ),
+          final fixtures = snapshot.data ?? [];
+
+          return ListView.builder(
+            itemCount: fixtures.length,
+            itemBuilder: (context, index) {
+              final fixture = fixtures[index];
+
+              return Card(
+                margin: const EdgeInsets.all(8),
+                child: ListTile(
+                  title: Text(
+                    '${fixture.homeTeam} vs ${fixture.awayTeam}',
                   ),
-                );
-              },
-            ),
+                  trailing:
+                      const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            PredictionPage(
+                          fixtureId: fixture.id,
+                          homeTeam: fixture.homeTeam,
+                          awayTeam: fixture.awayTeam,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
           );
         },
       ),
