@@ -4,13 +4,13 @@ import 'package:http/http.dart' as http;
 
 class PredictionService {
   Future<void> savePrediction(
-    int fixtureId,
+    String fixtureId,
     int homeGoals,
     int awayGoals,
   ) async {
     await http.post(
       Uri.parse(
-        'http://127.0.0.1:8000/predictions',
+        'https://app-predictor-sbx-api-podzn.azurewebsites.net/predictions',
       ),
       headers: {
         'Content-Type': 'application/json',
@@ -26,7 +26,7 @@ class PredictionService {
   Future<List<dynamic>> getPredictions() async {
     final response = await http.get(
       Uri.parse(
-        'http://127.0.0.1:8000/predictions',
+        'https://app-predictor-sbx-api-podzn.azurewebsites.net/predictions',
       ),
     );
 

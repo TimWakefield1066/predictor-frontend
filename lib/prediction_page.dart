@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'services/prediction_service.dart';
 
 class PredictionPage extends StatefulWidget {
-  final int fixtureId;
+  final String fixtureId;
   final String homeTeam;
   final String awayTeam;
 

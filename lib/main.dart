@@ -89,8 +89,8 @@ class FixturesPage extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) =>
-                            PredictionPage(
-                          fixtureId: fixture.id,
+                        PredictionPage(
+                          fixtureId: fixture.fixtureId,
                           homeTeam: fixture.homeTeam,
                           awayTeam: fixture.awayTeam,
                         ),
