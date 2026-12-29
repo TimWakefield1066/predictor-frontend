@@ -5,6 +5,7 @@ import 'services/fixture_service.dart';
 
 import 'prediction_page.dart';
 import 'my_predictions_page.dart';
+import 'league_table_page.dart';
 
 
 void main() {
@@ -38,6 +39,20 @@ class FixturesPage extends StatelessWidget {
         title: const Text('Football Predictor'),
         actions: [
           IconButton(
+            tooltip: 'League Table',
+            icon: const Icon(Icons.leaderboard),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      const LeagueTablePage(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            tooltip: 'My Predictions',
             icon: const Icon(Icons.list),
             onPressed: () {
               Navigator.push(

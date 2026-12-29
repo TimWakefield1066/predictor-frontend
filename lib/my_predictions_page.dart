@@ -47,7 +47,7 @@ class MyPredictionsPage extends StatelessWidget {
 
               return ListTile(
                 title: Text(
-                  'Fixture ${prediction["fixtureId"]}',
+                  'Fixture ${prediction["homeTeam"]} vs ${prediction["awayTeam"]}',
                 ),
                 subtitle: Text(
                   '${prediction["homeGoals"]}'

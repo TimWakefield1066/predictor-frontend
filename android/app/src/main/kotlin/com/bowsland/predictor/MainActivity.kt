@@ -1,4 +1,4 @@
-package com.example.predictor
+package com.bowsland.predictor
 
 import io.flutter.embedding.android.FlutterActivity
 
