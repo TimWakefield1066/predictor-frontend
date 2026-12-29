@@ -21,7 +21,8 @@ steps:
       cd "$(appLocation)"
       flutter --version
       flutter pub get
-    displayName: Prepare Flutter web build
+      flutter build web --release --output "$(outputLocation)"
+    displayName: Build Flutter web app
 
   - task: AzureCLI@2
     displayName: Get Static Web Apps deployment token
@@ -46,7 +47,7 @@ steps:
     displayName: Build and deploy to Azure Static Web Apps
     inputs:
       azure_static_web_apps_api_token: $(staticWebAppApiToken)
-      app_location: $(appLocation)
+      app_location: $(appLocation)/$(outputLocation)
       api_location: ''
-      app_build_command: flutter build web --release
-      output_location: $(outputLocation)
+      output_location: ''
+      skip_app_build: true
