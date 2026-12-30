@@ -6,9 +6,14 @@ import 'services/fixture_service.dart';
 import 'prediction_page.dart';
 import 'my_predictions_page.dart';
 import 'league_table_page.dart';
+import 'services/auth_service.dart';
 
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await AuthService.instance.initialise();
+
   runApp(const PredictorApp());
 }
 
@@ -38,6 +43,17 @@ class FixturesPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Football Predictor'),
         actions: [
+          IconButton(
+            tooltip: 'Sign In',
+            icon: const Icon(Icons.login),
+            onPressed: () async {
+              try {
+                await AuthService.instance.signIn();
+              } catch (e) {
+                debugPrint('Sign in failed: $e');
+              }
+            },
+          ),
           IconButton(
             tooltip: 'League Table',
             icon: const Icon(Icons.leaderboard),
