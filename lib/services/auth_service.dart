@@ -10,7 +10,7 @@ class AuthService {
       'd3d57002-1e5d-4fe5-a72a-58f261db3976';
 
   static const String discoveryUrl =
-      'https://predictorusers.ciamlogin.com/'
+      'https://87593350-6d69-4565-b265-cff974f22234.ciamlogin.com/'
       '87593350-6d69-4565-b265-cff974f22234/'
       'v2.0/.well-known/openid-configuration';
 
