@@ -49,6 +49,10 @@ class FixturesPage extends StatelessWidget {
             onPressed: () async {
               try {
                 await AuthService.instance.signIn();
+
+                debugPrint(
+                  'Authenticated: ${AuthService.instance.isAuthenticated}',
+                );
               } catch (e) {
                 debugPrint('Sign in failed: $e');
               }
