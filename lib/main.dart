@@ -32,9 +32,14 @@ class PredictorApp extends StatelessWidget {
   }
 }
 
-class FixturesPage extends StatelessWidget {
+class FixturesPage extends StatefulWidget {
   const FixturesPage({super.key});
 
+  @override
+  State<FixturesPage> createState() => _FixturesPageState();
+}
+
+class _FixturesPageState extends State<FixturesPage> {
   @override
   Widget build(BuildContext context) {
     final fixtureService = FixtureService();
@@ -44,17 +49,27 @@ class FixturesPage extends StatelessWidget {
         title: const Text('Football Predictor'),
         actions: [
           IconButton(
-            tooltip: 'Sign In',
-            icon: const Icon(Icons.login),
+            tooltip: AuthService.instance.isAuthenticated
+                ? 'Sign Out'
+                : 'Sign In',
+            icon: Icon(
+              AuthService.instance.isAuthenticated
+                  ? Icons.logout
+                  : Icons.login,
+            ),
             onPressed: () async {
               try {
-                await AuthService.instance.signIn();
+                if (AuthService.instance.isAuthenticated) {
+                  await AuthService.instance.signOut();
+                } else {
+                  await AuthService.instance.signIn();
+                }
 
-                debugPrint(
-                  'Authenticated: ${AuthService.instance.isAuthenticated}',
-                );
+                if (!mounted) return;
+
+                setState(() {});
               } catch (e) {
-                debugPrint('Sign in failed: $e');
+                debugPrint('Authentication error: $e');
               }
             },
           ),
