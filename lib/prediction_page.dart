@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'services/prediction_service.dart';
+import 'services/auth_service.dart';
 
 class PredictionPage extends StatefulWidget {
   final String fixtureId;
@@ -66,6 +67,18 @@ class _PredictionPageState extends State<PredictionPage> {
 
             ElevatedButton(
               onPressed: () async {
+
+                if (!AuthService.instance.isAuthenticated) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Please sign in before saving a prediction.',
+                      ),
+                    ),
+                  );
+                  return;
+                }
+
                 final homeGoals =
                     int.tryParse(homeGoalsController.text);
 
